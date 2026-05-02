@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tunes — AI-Powered Workflow Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0b0c10;
+    --ink-soft: #3d3f4a;
+    --ink-muted: #6e7080;
+    --surface: #f8f7f4;
+    --surface-card: #ffffff;
+    --accent: #1a1fff;
+    --accent-pale: #eeeffe;
+    --accent-mid: #6467ff;
+    --green: #00c87a;
+    --green-pale: #e6faf2;
+    --border: #e3e2de;
+    --border-strong: #c8c7c2;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,247,244,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.25rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--ink-soft); text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: #fff !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: background 0.15s, color 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-pale);
+    color: var(--accent);
+    font-size: 0.78rem; font-weight: 500;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    max-width: 560px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9375rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--border-strong);
+    font-size: 0.9375rem; font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.1s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+  /* LOGOS STRIP */
+  .logos-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem;
+    overflow: hidden;
+  }
+  .logos-strip-label {
+    font-size: 0.78rem; color: var(--ink-muted);
+    font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .logos-strip-items { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .logo-pill {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.875rem;
+    color: var(--ink-muted);
+    letter-spacing: -0.01em;
+  }
+
+  /* SECTION */
+  section { max-width: 1040px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    max-width: 540px;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--ink-soft);
+    max-width: 500px; line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* FEATURE GRID */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .feature-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-pale);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .feature-icon svg { width: 20px; height: 20px; color: var(--accent); }
+  .feature-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.0625rem; font-weight: 700;
+    margin-bottom: 0.625rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .feature-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.65; font-weight: 300; }
+
+  /* SPLIT SECTION */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  @media (max-width: 700px) { .split { grid-template-columns: 1fr; gap: 2rem; } }
+  .split-visual {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .mock-workflow {
+    width: 90%; display: flex; flex-direction: column; gap: 10px;
+  }
+  .mock-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.8rem; font-weight: 500; color: var(--ink-soft);
+  }
+  .mock-step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  .mock-step.active {
+    background: var(--accent-pale);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .mock-step-connector {
+    width: 1px; height: 10px;
+    background: var(--border);
+    margin-left: 17px;
+  }
+
+  /* COMPLIANCE BADGES */
+  .compliance-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .compliance-badge {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft);
+    background: var(--surface-card);
+  }
+  .compliance-badge::before {
+    content: '';
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green); display: block; flex-shrink: 0;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 2rem;
+    text-align: center;
+    margin: 0 2rem;
+  }
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .stat-value span { color: var(--accent-mid); }
+  .stat-label { font-size: 0.8125rem; color: rgba(255,255,255,0.5); margin-top: 0.4rem; font-weight: 300; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    max-width: 640px; margin: 0 auto;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+  .cta-section p {
+    font-size: 1rem; color: var(--ink-soft);
+    margin-bottom: 2.5rem; font-weight: 300; line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    max-width: 1040px; margin: 0 auto;
+  }
+  footer .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    color: var(--ink); text-decoration: none;
+  }
+  footer .footer-logo span { color: var(--accent); }
+  footer nav a {
+    font-size: 0.8125rem; color: var(--ink-muted);
+    text-decoration: none; margin-left: 1.5rem;
+    transition: color 0.15s;
+  }
+  footer nav a:hover { color: var(--ink); }
+  footer .footer-copy { font-size: 0.78rem; color: var(--ink-muted); width: 100%; padding-top: 1rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Tu<span>nes</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Product</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Tunes vs Legacy RPA</a></li>
+    <li><a href="#" class="nav-cta">Book a demo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">AI-Powered Workflow Automation</div>
+  <h1>The <em>intelligent</em> layer for enterprise automation</h1>
+  <p>Transform recorded actions into fully functional bots — no coding required. Tunes combines LLMs and computer vision to generate adaptive workflows in real time.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary">Book a demo</a>
+    <a href="#" class="btn-secondary">See how it works</a>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div class="logos-strip">
+  <span class="logos-strip-label">Trusted by</span>
+  <div class="logos-strip-items">
+    <span class="logo-pill">Meridian</span>
+    <span class="logo-pill">Nexora</span>
+    <span class="logo-pill">Vanta</span>
+    <span class="logo-pill">Cloudstone</span>
+    <span class="logo-pill">Arcadia</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section>
+  <p class="section-label">Core capabilities</p>
+  <h2 class="section-heading">Everything you need to automate at scale</h2>
+  <p class="section-sub">Purpose-built for enterprise teams who need speed, adaptability, and full visibility across every workflow.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>AI-Powered workflow generation</h3>
+      <p>Record your actions once. Tunes interprets user behavior using LLMs and computer vision to generate complete enterprise workflows instantly — no coding or configuration needed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <h3>Adaptive automations</h3>
+      <p>Go beyond rigid if-then logic. Workflows adapt dynamically to changing conditions with real-time error handling informed by user feedback — built to be resilient against minor UI or data changes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>Visual workflow editor</h3>
+      <p>Design automations with clarity. Every step, action, and integration is laid out in a clean interface — empowering technical and non-technical teams to collaborate with confidence.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><circle cx="5" cy="19" r="3"/><path d="M12 8v3M5 16l5-3M19 16l-5-3"/></svg>
+      </div>
+      <h3>Powerful integrations</h3>
+      <p>Connect data and trigger actions across the tools your enterprise already uses. Pre-configured actions for popular platforms, with custom connections wherever you need them.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Transparent monitoring</h3>
+      <p>Track every automation with full visibility. Real-time logs, detailed audit trails, and transparent insights so you're never in the dark on workflow performance or outcomes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>API integration made easy</h3>
+      <p>Workflows are fully composable — trigger via API, call internal or external services, and embed Tunes directly into your product without sacrificing flexibility or control.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: WORKFLOW VISUAL -->
+<section style="padding-top: 2rem;">
+  <div class="split">
+    <div>
+      <p class="section-label">How it works</p>
+      <h2 class="section-heading">From recording to deployed bot in minutes</h2>
+      <p class="section-sub">Tunes watches what you do, understands the intent behind each action, and generates a robust, production-ready automation without any manual scripting.</p>
+      <div class="compliance-row">
+        <div class="compliance-badge">SOC II Compliant</div>
+        <div class="compliance-badge">HIPAA Compliant</div>
+        <div class="compliance-badge">Role-based access controls</div>
+      </div>
+    </div>
+    <div class="split-visual">
+      <div class="mock-workflow">
+        <div class="mock-step active">
+          <div class="mock-step-dot"></div>
+          <span>Record user actions</span>
+          <span style="margin-left:auto;font-size:0.72rem;opacity:0.6">Step 1</span>
+        </div>
+        <div class="mock-step-connector"></div>
+        <div class="mock-step active">
+          <div class="mock-step-dot"></div>
+          <span>AI interprets behavior</span>
+          <span style="margin-left:auto;font-size:0.72rem;opacity:0.6">Step 2</span>
+        </div>
+        <div class="mock-step-connector"></div>
+        <div class="mock-step">
+          <div class="mock-step-dot" style="background:var(--border)"></div>
+          <span>Generate workflow</span>
+          <span style="margin-left:auto;font-size:0.72rem;opacity:0.6">Step 3</span>
+        </div>
+        <div class="mock-step-connector"></div>
+        <div class="mock-step">
+          <div class="mock-step-dot" style="background:var(--border)"></div>
+          <span>Deploy & monitor</span>
+          <span style="margin-left:auto;font-size:0.72rem;opacity:0.6">Step 4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div>
+    <div class="stat-value">10<span>×</span></div>
+    <div class="stat-label">Faster time-to-value vs legacy RPA</div>
+  </div>
+  <div>
+    <div class="stat-value">0</div>
+    <div class="stat-label">Lines of code required</div>
+  </div>
+  <div>
+    <div class="stat-value">99<span>%</span></div>
+    <div class="stat-label">Workflow uptime reliability</div>
+  </div>
+  <div>
+    <div class="stat-value">5<span>min</span></div>
+    <div class="stat-label">Average time to first automation</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to see what Tunes can do for you?</h2>
+  <p>Book a call with us to explore how Tunes can support your digital transformation journey.</p>
+  <a href="#" class="btn-primary" style="font-size:1rem; padding: 0.875rem 2.25rem;">Book a demo →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">Tu<span>nes</span></a>
+  <nav>
+    <a href="#">Product</a>
+    <a href="#">About us</a>
+    <a href="#">Careers</a>
+    <a href="#">Blog</a>
+    <a href="#">Privacy Policy</a>
+  </nav>
+  <p class="footer-copy">© 2025 Tunes Solutions Inc. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
